@@ -1,9 +1,11 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
-  * {
+  *, *::before, *::after {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
@@ -11,6 +13,8 @@
 
   html {
     scroll-behavior: smooth;
+    overflow-x: hidden;
+    width: 100%;
   }
 
   body {
@@ -18,6 +22,7 @@
     color: #F0EDE8;
     font-family: 'Inter', sans-serif;
     overflow-x: hidden;
+    width: 100%;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -42,7 +47,12 @@
     border: 1px solid rgba(255, 255, 255, 0.08);
   }
 
+  /* Safe section padding: responsive via media queries */
   .sp {
+    padding: 100px 60px;
+  }
+
+  .section-padding {
     padding: 100px 60px;
   }
 
@@ -50,13 +60,13 @@
     width: 100%;
     background: rgba(255,255,255,0.05);
     border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 8px;
+    border-radius: 10px;
     padding: 14px 18px;
     color: #F0EDE8;
     font-family: 'Inter', sans-serif;
     font-size: 15px;
     outline: none;
-    transition: border-color 0.2s;
+    transition: border-color 0.2s, background 0.2s;
   }
 
   .input-field::placeholder {
@@ -65,13 +75,16 @@
 
   .input-field:focus {
     border-color: #FF7A00;
+    background: rgba(255,122,0,0.04);
   }
 }
 
 @media (max-width: 1024px) {
   .sp { padding: 80px 32px; }
+  .section-padding { padding: 80px 32px; }
 }
 
 @media (max-width: 640px) {
   .sp { padding: 64px 20px; }
+  .section-padding { padding: 64px 20px; }
 }

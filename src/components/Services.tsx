@@ -25,26 +25,24 @@ export default function Services() {
         </FadeUp>
         <FadeUp delay={0.1}>
           <h2
-            className="font-black leading-none mb-16"
-            style={{ fontSize: 'clamp(36px,5vw,60px)', letterSpacing: '-1.5px', maxWidth: '500px' }}
+            className="font-black leading-none mb-12 lg:mb-16"
+            style={{ fontSize: 'clamp(32px,5vw,60px)', letterSpacing: '-1.5px', maxWidth: '500px' }}
           >
             Every Scope. <span className="gradient-text">One Team.</span>
           </h2>
         </FadeUp>
 
-        <div
-          className="grid gap-4"
-          style={{ gridTemplateColumns: 'repeat(3, 1fr)' }}
-        >
+        {/* 1 col mobile → 2 col sm → 3 col lg */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {services.map((s, i) => (
             <FadeUp key={s.title} delay={i * 0.07}>
               <motion.div
                 whileHover={{ y: -6 }}
-                className="rounded-2xl cursor-pointer"
+                className="rounded-2xl cursor-pointer h-full"
                 style={{
                   background: 'rgba(255,255,255,0.025)',
                   border: '1px solid rgba(255,255,255,0.07)',
-                  padding: '36px',
+                  padding: '32px',
                   transition: 'background 0.3s',
                 }}
                 onMouseEnter={(e) => {

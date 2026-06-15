@@ -1,30 +1,29 @@
 import { motion } from 'framer-motion'
 
-// Real Unsplash construction images
 const projectCards = [
   {
-    img: 'https://images.unsplash.com/photo-1486325212027-8081e485255e?w=600&q=80',
+    img: 'https://images.unsplash.com/photo-1486325212027-8081e485255e?w=700&q=80',
     label: 'Commercial Build',
     sub: 'Downtown Tower · 2024',
     height: '280px',
     marginTop: '0',
   },
   {
-    img: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=600&q=80',
+    img: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=700&q=80',
     label: 'Luxury Residence',
     sub: 'Windermere · 2024',
     height: '200px',
     marginTop: '80px',
   },
   {
-    img: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&q=80',
+    img: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=700&q=80',
     label: 'Industrial Facility',
     sub: 'Nisku · 2023',
     height: '200px',
     marginTop: '0',
   },
   {
-    img: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&q=80',
+    img: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=700&q=80',
     label: 'Heritage Reno',
     sub: 'Glenora · 2023',
     height: '280px',
@@ -42,7 +41,7 @@ export default function Hero() {
   return (
     <section
       className="relative flex items-center overflow-hidden"
-      style={{ minHeight: '100vh', padding: '0 32px' }}
+      style={{ minHeight: '100vh', padding: '0' }}
     >
       {/* Ambient orbs */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -51,9 +50,9 @@ export default function Hero() {
             key={i}
             className="absolute rounded-full"
             style={{
-              background: i % 2 === 0 ? 'rgba(255,122,0,0.05)' : 'rgba(255,122,0,0.025)',
-              width: `${180 + i * 120}px`,
-              height: `${180 + i * 120}px`,
+              background: i % 2 === 0 ? 'rgba(255,122,0,0.06)' : 'rgba(255,122,0,0.03)',
+              width: `${180 + i * 100}px`,
+              height: `${180 + i * 100}px`,
               left: `${[68, 78, 58, 83, 73][i]}%`,
               top: `${[28, 58, 18, 48, 68][i]}%`,
               transform: 'translate(-50%,-50%)',
@@ -64,19 +63,18 @@ export default function Hero() {
         ))}
         <div
           className="absolute right-0 top-0 bottom-0 hidden lg:block"
-          style={{ width: '45%', background: 'linear-gradient(135deg, rgba(255,122,0,0.05) 0%, transparent 60%)' }}
+          style={{ width: '45%', background: 'linear-gradient(135deg, rgba(255,122,0,0.04) 0%, transparent 60%)' }}
         />
       </div>
 
       <div
-        className="relative z-10 w-full mx-auto"
-        style={{ maxWidth: '1400px', paddingTop: '90px', paddingBottom: '60px' }}
+        className="relative z-10 w-full mx-auto px-5 sm:px-8 lg:px-16"
+        style={{ maxWidth: '1400px', paddingTop: '100px', paddingBottom: '60px' }}
       >
-        {/* Two-col on desktop, single col on mobile */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 items-center">
 
           {/* Left — copy */}
-          <div>
+          <div className="text-center lg:text-left">
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
               <span
                 className="inline-block text-xs font-bold uppercase rounded-full border"
@@ -91,7 +89,7 @@ export default function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.15 }}
               className="font-serif font-black leading-none mt-6 mb-6"
-              style={{ fontSize: 'clamp(40px,6vw,76px)', letterSpacing: '-2px' }}
+              style={{ fontSize: 'clamp(36px,6vw,76px)', letterSpacing: '-2px' }}
             >
               Building Spaces That Last{' '}
               <span className="gradient-text">Generations</span>
@@ -101,7 +99,7 @@ export default function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.3 }}
-              className="text-base lg:text-lg leading-relaxed mb-10"
+              className="text-base lg:text-lg leading-relaxed mb-8 mx-auto lg:mx-0"
               style={{ color: 'rgba(240,237,232,0.6)', maxWidth: '480px' }}
             >
               Ironclad Construction delivers commercial and residential projects with
@@ -113,31 +111,33 @@ export default function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.45 }}
-              className="flex gap-3 flex-wrap"
+              className="flex gap-3 flex-wrap justify-center lg:justify-start"
             >
-              <button
-                className="font-bold rounded-md border-none cursor-pointer transition-all duration-200 text-sm lg:text-base"
+              <a
+                href="#contact"
+                className="font-bold rounded-md border-none cursor-pointer transition-all duration-200 text-sm lg:text-base no-underline inline-block"
                 style={{ background: '#FF7A00', color: '#0F1115', padding: '14px 28px' }}
-                onMouseEnter={(e) => { e.currentTarget.style.background = '#FF9A30'; e.currentTarget.style.transform = 'translateY(-1px)' }}
-                onMouseLeave={(e) => { e.currentTarget.style.background = '#FF7A00'; e.currentTarget.style.transform = 'translateY(0)' }}
+                onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = '#FF9A30'; (e.currentTarget as HTMLElement).style.transform = 'translateY(-1px)' }}
+                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = '#FF7A00'; (e.currentTarget as HTMLElement).style.transform = 'translateY(0)' }}
               >
                 Get a Free Quote
-              </button>
-              <button
-                className="font-semibold rounded-md cursor-pointer transition-all duration-200 text-sm lg:text-base"
+              </a>
+              <a
+                href="#projects"
+                className="font-semibold rounded-md cursor-pointer transition-all duration-200 text-sm lg:text-base no-underline inline-block"
                 style={{ background: 'transparent', color: '#F0EDE8', border: '1px solid rgba(240,237,232,0.25)', padding: '14px 28px' }}
-                onMouseEnter={(e) => { e.currentTarget.style.borderColor = '#FF7A00'; e.currentTarget.style.color = '#FF7A00' }}
-                onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'rgba(240,237,232,0.25)'; e.currentTarget.style.color = '#F0EDE8' }}
+                onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.borderColor = '#FF7A00'; (e.currentTarget as HTMLElement).style.color = '#FF7A00' }}
+                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.borderColor = 'rgba(240,237,232,0.25)'; (e.currentTarget as HTMLElement).style.color = '#F0EDE8' }}
               >
                 View Projects
-              </button>
+              </a>
             </motion.div>
 
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.8 }}
-              className="flex gap-8 mt-12"
+              className="flex gap-8 mt-10 justify-center lg:justify-start"
             >
               {heroStats.map(({ value, label }) => (
                 <div key={label}>
@@ -150,7 +150,7 @@ export default function Hero() {
             </motion.div>
           </div>
 
-          {/* Right — project image grid (hidden on small mobile, shown md+) */}
+          {/* Right — project image grid (hidden on mobile) */}
           <motion.div
             initial={{ opacity: 0, x: 40 }}
             animate={{ opacity: 1, x: 0 }}
@@ -176,10 +176,10 @@ export default function Hero() {
                     className="absolute inset-0 w-full h-full object-cover"
                     loading="lazy"
                   />
-                  <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 60%)' }} />
+                  <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 60%)' }} />
                   <div className="relative z-10 p-4">
                     <div className="text-sm font-bold">{card.label}</div>
-                    <div className="text-xs font-medium mt-0.5" style={{ color: 'rgba(240,237,232,0.5)' }}>{card.sub}</div>
+                    <div className="text-xs font-medium mt-0.5" style={{ color: 'rgba(240,237,232,0.55)' }}>{card.sub}</div>
                   </div>
                 </motion.div>
               ))}

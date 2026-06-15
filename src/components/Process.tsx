@@ -34,36 +34,48 @@ export default function Process() {
         </FadeUp>
         <FadeUp delay={0.1}>
           <h2
-            className="font-black leading-none mb-20"
-            style={{ fontSize: 'clamp(36px,5vw,60px)', letterSpacing: '-1.5px' }}
+            className="font-black leading-none mb-14"
+            style={{ fontSize: 'clamp(32px,5vw,60px)', letterSpacing: '-1.5px' }}
           >
             Simple Process. <span className="gradient-text">Zero Guesswork.</span>
           </h2>
         </FadeUp>
 
-        <div className="flex items-start gap-0 flex-wrap md:flex-nowrap">
+        {/* Mobile: stacked vertical; md+: horizontal row */}
+        <div className="flex flex-col md:flex-row items-stretch gap-0">
           {steps.map((step, i) => (
-            <div key={step.n} className="flex items-start flex-1 min-w-[200px]">
-              <FadeUp delay={i * 0.12} style={{ flex: 1, padding: '0 30px' }}>
-                <div
-                  className="font-black leading-none mb-4"
-                  style={{ fontSize: '48px', color: 'rgba(255,122,0,0.18)', letterSpacing: '-2px' }}
-                >
-                  {step.n}
+            <div key={step.n} className="flex md:flex-col items-start md:items-start flex-1 min-w-0">
+              <FadeUp delay={i * 0.12} style={{ flex: 1, padding: '0 20px 0 0', paddingLeft: i === 0 ? '0' : undefined }}>
+                {/* Mobile: left border accent; Desktop: top bar */}
+                <div className="flex md:flex-col items-start gap-4 md:gap-0">
+                  <div
+                    className="flex-shrink-0 md:mb-4 md:w-10 h-10 md:h-auto"
+                    style={{ width: '3px', background: '#FF7A00', borderRadius: '999px', minHeight: '100%' }}
+                  />
+                  <div className="md:hidden" style={{ width: '3px', background: 'transparent' }} />
+                  <div className="flex-1 pb-8 md:pb-0 md:px-6">
+                    {/* Desktop accent line */}
+                    <div
+                      className="hidden md:block mb-5 rounded-full"
+                      style={{ width: '40px', height: '3px', background: '#FF7A00' }}
+                    />
+                    <div
+                      className="font-black leading-none mb-4"
+                      style={{ fontSize: '40px', color: 'rgba(255,122,0,0.18)', letterSpacing: '-2px' }}
+                    >
+                      {step.n}
+                    </div>
+                    <h3 className="font-bold mb-2" style={{ fontSize: '18px' }}>{step.title}</h3>
+                    <p className="text-sm leading-relaxed" style={{ color: 'rgba(240,237,232,0.5)' }}>
+                      {step.desc}
+                    </p>
+                  </div>
                 </div>
-                <div
-                  className="mb-5 rounded-full"
-                  style={{ width: '40px', height: '3px', background: '#FF7A00' }}
-                />
-                <h3 className="font-bold mb-3" style={{ fontSize: '20px' }}>{step.title}</h3>
-                <p className="text-sm leading-relaxed" style={{ color: 'rgba(240,237,232,0.5)' }}>
-                  {step.desc}
-                </p>
               </FadeUp>
               {i < steps.length - 1 && (
                 <div
-                  className="pt-14 flex-shrink-0 hidden md:block"
-                  style={{ color: 'rgba(255,122,0,0.3)', fontSize: '24px' }}
+                  className="hidden md:block self-start pt-14 flex-shrink-0"
+                  style={{ color: 'rgba(255,122,0,0.3)', fontSize: '22px' }}
                 >
                   →
                 </div>
